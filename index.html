@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pino Azul | Cabaña en Potrerillos</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-principal: rgba(255, 255, 255, 0.9);
+            --bg-card: rgba(255, 255, 255, 0.85);
+            --texto-principal: #2c3e50;
+            --verde: #2e7d32;
+            --verde-hover: #1b5e20;
+            --acento: #d4a373;
+            --fuente-titulos: 'Playfair Display', serif;
+            --fuente-cuerpo: 'Montserrat', sans-serif;
+            --sombra: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        body.oscuro {
+            --bg-principal: rgba(18, 18, 18, 0.9);
+            --bg-card: rgba(30, 30, 30, 0.9);
+            --texto-principal: #f1f1f1;
+            --verde: #81c784;
+            --verde-hover: #a5d6a7;
+        }
+
+        /* Estilos Base */
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            font-family: var(--fuente-cuerpo);
+            color: var(--texto-principal);
+            background: url('https://media.diariouno.com.ar/p/ee03a7e296ab7ff8d0cec23213586c11/adjuntos/298/imagenes/009/022/0009022905/perilago-norte-dique-potrerillos-43jpeg.jpeg') no-repeat center center fixed;
+            background-size: cover;
+            transition: background 0.5s ease;
+        }
+
+        /* Navegación */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            z-index: 2000;
+            padding: 15px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            display: flex; justify-content: center;
+            list-style: none; gap: 40px; margin: 0; padding: 0;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--texto-principal);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--verde); }
+
+        /* Hero Section */
+        header {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .hero-content h1 {
+            font-family: var(--fuente-titulos);
+            font-size: clamp(3rem, 10vw, 6rem);
+            margin-bottom: 10px;
+            text-shadow: 2px 4px 15px rgba(0,0,0,0.4);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        /* Secciones Generales */
+        section {
+            max-width: 1100px;
+            margin: 80px auto;
+            padding: 60px;
+            background: var(--bg-card);
+            backdrop-filter: blur(8px);
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: var(--sombra);
+        }
+
+        h2 {
+            font-family: var(--fuente-titulos);
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--verde);
+            text-align: center;
+        }
+
+        /* Galería Mejorada */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .galeria-item {
+            overflow: hidden;
+            border-radius: 15px;
+            height: 250px;
+            position: relative;
+        }
+
+        .galeria img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .galeria-item:hover img { transform: scale(1.1); }
+
+        /* Formulario Estilizado */
+        form {
+            display: grid;
+            gap: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        input {
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            font-family: var(--fuente-cuerpo);
+            background: rgba(255,255,255,0.9);
+        }
+
+        /* Botones */
+        .btn {
+            padding: 15px 35px;
+            background: var(--verde);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            background: var(--verde-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            margin-top: 15px;
+        }
+
+        /* Video */
+        .video-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--sombra);
+            aspect-ratio: 16/9;
+        }
+
+        /* Contacto Flotante */
+        .contacto-flotante {
+            position: fixed; bottom: 30px; right: 30px;
+            display: flex; flex-direction: column; gap: 15px; z-index: 3000;
+        }
+
+        .btn-flotante {
+            width: 60px; height: 60px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        .wa-flotante { background: #25d366; }
+        .ig-flotante { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
+        .btn-flotante:hover { transform: scale(1.1); }
+
+        footer {
+            background: var(--verde);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            nav ul { gap: 15px; }
+            section { margin: 20px; padding: 30px; }
+            .hero-content h1 { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#cabaña">La Cabaña</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#reservas">Reservas</a></li>
+    </ul>
+</nav>
+
+<header id="inicio">
+    <div class="hero-content" data-aos="fade-down">
+        <h1>Pino Azul</h1>
+        <p>Tu refugio de ensueño en Potrerillos</p>
+        <button class="btn" onclick="whatsappDefault()">Reservar Ahora</button>
+        <br>
+        <button class="btn btn-outline" onclick="modoOscuro()">
+            <i class="fas fa-moon"></i> Cambiar Modo
+        </button>
+    </div>
+</header>
+
+<section id="cabaña" data-aos="fade-up">
+    <h2><i class="fas fa-mountain"></i> El Descanso Perfecto</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; align-items: center;">
+        <div>
+            <p>Ubicada en el corazón de la montaña mendocina, <strong>Pino Azul</strong> combina el confort moderno con la paz de la naturaleza.</p>
+            <ul style="list-style: none; padding: 0;">
+                <li><i class="fas fa-check-circle color-verde"></i> Capacidad para 6 personas</li>
+                <li><i class="fas fa-wifi"></i> Wi-Fi de alta velocidad</li>
+                <li><i class="fas fa-fire"></i> Churrasquera y Fogón</li>
+                <li><i class="fas fa-car"></i> Cochera propia</li>
+            </ul>
+        </div>
+        <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/BLlQ8ssvZaw" frameborder="0" allowfullscreen style="width: 100%; height: 100%;"></iframe>
+        </div>
+    </div>
+</section>
+
+<section id="galeria" data-aos="fade-up">
+    <h2><i class="fas fa-images"></i> Nuestra Galería</h2>
+    <div class="galeria">
+        <div class="galeria-item"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=800" alt="Vista"></div>
+        <div class="galeria-item"><img src="https://images.unsplash.com/photo-1518732714860-b62714ce0c59?auto=format&fit=crop&w=800" alt="Cabaña"></div>
+        <div class="galeria-item"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800" alt="Montaña"></div>
+    </div>
+</section>
+
+<section id="reservas" data-aos="fade-up">
+    <h2><i class="fas fa-calendar-alt"></i> Consultar Disponibilidad</h2>
+    <form id="reservaForm" onsubmit="enviarReserva(event)">
+        <input type="text" id="nombre" placeholder="Tu nombre completo" required>
+        <div style="display:flex; gap:10px;">
+            <div style="flex:1">
+                <label style="font-size: 0.8rem;">Check-in</label>
+                <input type="date" id="entrada" required style="width: 100%;">
+            </div>
+            <div style="flex:1">
+                <label style="font-size: 0.8rem;">Check-out</label>
+                <input type="date" id="salida" required style="width: 100%;">
+            </div>
+        </div>
+        <button type="submit" class="btn">Enviar Consulta por WhatsApp</button>
+    </form>
+</section>
+
+<div class="contacto-flotante">
+    <a href="https://www.instagram.com/dylann_d7/" target="_blank" class="btn-flotante ig-flotante">
+        <i class="fab fa-instagram"></i>
+    </a>
+    <a href="#" onclick="whatsappDefault()" class="btn-flotante wa-flotante">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+</div>
+
+<footer>
+    <p style="font-size: 1.5rem; font-family: var(--fuente-titulos);">Pino Azul</p>
+    <p>Calle Los Cóndores s/n, Potrerillos, Mendoza</p>
+    <div style="margin: 20px 0; font-size: 1.2rem;">
+        <a href="#" style="color: white; margin: 0 10px;"><i class="fab fa-instagram"></i></a>
+        <a href="#" style="color: white; margin: 0 10px;"><i class="fab fa-facebook"></i></a>
+    </div>
+    <p style="font-size: 0.8rem; opacity: 0.8;">© 2026 Pino Azul - Desarrollado para Turismo de Montaña</p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 1000, once: true });
+
+    function modoOscuro() {
+        document.body.classList.toggle("oscuro");
+    }
+
+    function whatsappDefault() {
+        const tel = "5492615551234";
+        window.open(`https://wa.me/${tel}?text=Hola! Vengo de la web y me gustaría consultar disponibilidad para Pino Azul.`, "_blank");
+    }
+
+    function enviarReserva(e) {
+        e.preventDefault();
+        const nombre = document.getElementById('nombre').value;
+        const entrada = document.getElementById('entrada').value;
+        const salida = document.getElementById('salida').value;
+        const tel = "5492615551234";
+        
+        const mensaje = `Hola! Mi nombre es ${nombre}. Quisiera consultar disponibilidad desde el ${entrada} hasta el ${salida} para la cabaña Pino Azul.`;
+        window.open(`https://wa.me/${tel}?text=${encodeURIComponent(mensaje)}`, "_blank");
+    }
+</script>
+
+</body>
+</html>
